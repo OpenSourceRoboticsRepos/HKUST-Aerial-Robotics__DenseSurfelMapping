@@ -59,3 +59,10 @@ docker/fetch_kitti00.sh /path/to/data 5
 docker run --rm --name osrr_surfel -e ROS_MASTER_URI=http://localhost:11461 -e NFRAMES=300 \
     -v /path/to/data:/data osrr/hkust-aerial-robotics__densesurfelmapping:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/hkust-aerial-robotics__densesurfelmapping:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/hkust-aerial-robotics__densesurfelmapping:demo osrr/hkust-aerial-robotics__densesurfelmapping:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
