@@ -10,17 +10,17 @@ ros: ROS 1 Kinetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/kitti_publisher_headless.py, docker/summarize.py, docker/fetch_kitti00.sh
 base_image: ros:kinetic-ros-base-xenial
-gpu_required: no
-data: downloaded authors' KITTI seq 00 archive (9.56 GB streamed once, frames 0-499 kept: grey stereo + PSMNet disparity .npy, 1.2 GB on disk)
+gpu_required: "no"
+data: "downloaded authors' KITTI seq 00 archive (9.56 GB streamed once, frames 0-499 kept: grey stereo + PSMNet disparity .npy, 1.2 GB on disk)"
 demo: roscore + modified ORB-SLAM2 stereo (poses, keyframes, pose graph) + surfel_fusion + headless KITTI publisher on KITTI 00 frames 0-299 at 5 Hz; saves surfel PCD + PLY mesh, prints timing/surfel stats
 run_command: docker build -t osrr/hkust-aerial-robotics__densesurfelmapping:demo . && docker/fetch_kitti00.sh /path/data 5 && docker run --rm --name osrr_surfel -e ROS_MASTER_URI=http://localhost:11461 -e NFRAMES=300 -v /path/data:/data osrr/hkust-aerial-robotics__densesurfelmapping:demo
 result: success
-result_detail: KITTI 00 frames 0-299: 299/300 frames fused, per-frame fusion mean 90-102 ms (paper ~80 ms), of which surfel fusion 4.9-5.3 ms (paper <6 ms); 122k surfels saved (PCD 4.9 MB, PLY mesh 37 MB); map deformed on 83-86 pose-graph updates (max 23-35 ms); no true loop closure in this segment
-fixes: OpenCV path hard-coded to /home/wang/... -> ROS Kinetic OpenCV 3; Stereo node link error "libboost_system.so: DSO missing" -> -lboost_system; Pangolin pinned v0.5; ORB-SLAM2 viewer hard-coded on -> off (headless); root CATKIN_IGNORE -> packages linked individually into catkin src; publisher.py needs a GUI window + key press -> headless publisher; data archive 9.56 GB in random member order -> streamed once keeping frames 0-499
+result_detail: "KITTI 00 frames 0-299: 299/300 frames fused, per-frame fusion mean 90-102 ms (paper ~80 ms), of which surfel fusion 4.9-5.3 ms (paper <6 ms); 122k surfels saved (PCD 4.9 MB, PLY mesh 37 MB); map deformed on 83-86 pose-graph updates (max 23-35 ms); no true loop closure in this segment"
+fixes: "OpenCV path hard-coded to /home/wang/... -> ROS Kinetic OpenCV 3; Stereo node link error \"libboost_system.so: DSO missing\" -> -lboost_system; Pangolin pinned v0.5; ORB-SLAM2 viewer hard-coded on -> off (headless); root CATKIN_IGNORE -> packages linked individually into catkin src; publisher.py needs a GUI window + key press -> headless publisher; data archive 9.56 GB in random member order -> streamed once keeping frames 0-499"
 image_size: 2.37 GB
 build_minutes: 12
 work_minutes: 65
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
