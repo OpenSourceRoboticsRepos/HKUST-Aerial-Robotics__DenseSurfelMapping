@@ -89,7 +89,8 @@ ORB-SLAM2 also writes `FrameTrajectory_KITTI_Format.txt` and `KeyFrameTrajectory
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2019/repos/HKUST-Aerial-Robotics__DenseSurfelMapping
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/HKUST-Aerial-Robotics__DenseSurfelMapping.git
+cd HKUST-Aerial-Robotics__DenseSurfelMapping
 docker build --progress=plain -t osrr/hkust-aerial-robotics__densesurfelmapping:demo .
 docker/fetch_kitti00.sh /path/to/data 5        # streams 9.56 GB once, keeps frames 0-499 (1.2 GB)
 docker run --rm --name osrr_surfel -e ROS_MASTER_URI=http://localhost:11461 -e NFRAMES=300 \
